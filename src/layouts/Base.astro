@@ -1,11 +1,16 @@
 ---
+import '@fontsource/playfair-display/latin-700.css';
+import '@fontsource/playfair-display/latin-900.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+
 interface Props {
   title?: string;
   description?: string;
 }
 const {
-  title = 'Gazeta Quântica',
-  description = 'Gazeta Quântica',
+  title = 'Gazeta Quântica — Notícias quânticas do Brasil',
+  description = 'Gazeta Quântica: notícias quânticas do Brasil.',
 } = Astro.props;
 ---
 <!doctype html>
@@ -15,6 +20,11 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gazetaquantica.com.br/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -24,26 +34,20 @@ const {
 
 <style is:global>
   :root {
-    --paper: #f6f2ea;
-    --ink: #1c1a17;
-    --muted: #6b655c;
-    --rule: #1c1a17;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #151412;
-      --ink: #ece7dd;
-      --muted: #9c958a;
-      --rule: #ece7dd;
-    }
+    --paper: #f7f4ec;
+    --navy: #0b2a5b;
+    --green: #00843d;
+    --muted: #455c7f;
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans: 'Montserrat', system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     background: var(--paper);
-    color: var(--ink);
-    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--navy);
+    font-family: var(--sans);
     line-height: 1.6;
   }
+  a { color: inherit; }
 </style>

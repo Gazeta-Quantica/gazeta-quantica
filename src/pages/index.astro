@@ -1,15 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
+import BlochLogo from '../components/BlochLogo.astro';
 ---
 <Base>
   <main>
     <header class="masthead">
-      <p class="dateline" id="dateline">&nbsp;</p>
-      <h1>Gazeta Quântica</h1>
+      <BlochLogo size={190} />
+      <div class="wordmark">
+        <span class="rule"></span>
+        <h1>
+          <span class="gazeta">Gazeta</span>
+          <span class="quantica">Quântica</span>
+        </h1>
+        <span class="rule"></span>
+        <p class="tagline">Notícias quânticas do Brasil</p>
+      </div>
     </header>
+
+    <p class="dateline" id="dateline">&nbsp;</p>
+
     <section class="soon">
       <p>Em breve.</p>
     </section>
+
+    <footer>gazetaquantica.com.br</footer>
   </main>
 </Base>
 
@@ -24,39 +38,91 @@ import Base from '../layouts/Base.astro';
 
 <style>
   main {
-    max-width: 60rem;
+    max-width: 64rem;
     margin: 0 auto;
-    padding: 3rem 1.5rem;
+    padding: 3rem 1.5rem 2rem;
     min-height: 100svh;
     display: flex;
     flex-direction: column;
   }
   .masthead {
-    border-top: 4px double var(--rule);
-    border-bottom: 4px double var(--rule);
-    padding: 1rem 0 1.25rem;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 2rem);
   }
-  .dateline {
-    margin: 0;
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rule {
+    display: block;
+    border-top: 3px solid var(--navy);
+    border-bottom: 1px solid var(--navy);
+    height: 5px;
+  }
+  h1 {
+    margin: 0.4rem 0 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+  }
+  .gazeta {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(3rem, 10vw, 5.75rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .quantica {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(1.1rem, 3.4vw, 2rem);
+    letter-spacing: 0.62em;
+    margin-right: -0.62em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-top: 0.35rem;
+  }
+  .tagline {
+    margin: 0.6rem 0 0;
+    text-align: center;
+    font-size: clamp(0.62rem, 1.4vw, 0.8rem);
+    font-weight: 500;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
     color: var(--muted);
   }
-  h1 {
-    margin: 0.25rem 0 0;
-    font-size: clamp(2.5rem, 9vw, 5.5rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
+  .dateline {
+    margin: 2.5rem 0 0;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--navy);
+    border-bottom: 1px solid var(--navy);
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
   .soon {
     flex: 1;
     display: grid;
     place-items: center;
-    font-size: 1.25rem;
+    font-family: var(--serif);
     font-style: italic;
+    font-size: 1.5rem;
     color: var(--muted);
+  }
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  @media (max-width: 560px) {
+    .masthead { flex-direction: column; }
   }
 </style>
