@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base>
+  <main>
+    <header class="masthead">
+      <p class="dateline" id="dateline">&nbsp;</p>
+      <h1>Gazeta Quântica</h1>
+    </header>
+    <section class="soon">
+      <p>Em breve.</p>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const el = document.getElementById('dateline');
+  if (el) {
+    el.textContent = new Date().toLocaleDateString('pt-BR', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    });
+  }
+</script>
+
+<style>
+  main {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .masthead {
+    border-top: 4px double var(--rule);
+    border-bottom: 4px double var(--rule);
+    padding: 1rem 0 1.25rem;
+    text-align: center;
+  }
+  .dateline {
+    margin: 0;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0.25rem 0 0;
+    font-size: clamp(2.5rem, 9vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .soon {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+</style>
