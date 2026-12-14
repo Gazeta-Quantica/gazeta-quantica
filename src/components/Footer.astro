@@ -1,0 +1,27 @@
+---
+const year = new Date().getFullYear();
+---
+<footer>
+  <span class="rule"></span>
+  <p>Gazeta Quântica · Notícias quânticas do Brasil · © {year}</p>
+  <p><a href="/">gazetaquantica.com.br</a></p>
+</footer>
+
+<style>
+  footer {
+    margin-top: 4rem;
+    text-align: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .rule {
+    display: block;
+    border-top: 3px solid var(--navy);
+    border-bottom: 1px solid var(--navy);
+    height: 5px;
+    margin-bottom: 1rem;
+  }
+  p { margin: 0.2rem 0; }
+  a { text-decoration: none; }
+</style>

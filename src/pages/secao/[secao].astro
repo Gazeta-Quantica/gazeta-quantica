@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { SECTIONS, SECTION_SLUGS, type SectionSlug } from '../../lib/sections';
+import { getArticles } from '../../lib/articles';
+
+export function getStaticPaths() {
+  return SECTION_SLUGS.map((secao) => ({ params: { secao } }));
+}
+
+const secao = Astro.params.secao as SectionSlug;
+const label = SECTIONS[secao];
+const articles = (await getArticles()).filter((a) => a.data.section === secao);
+---
+<Base title={`${label} · Gazeta Quântica`} description={`${label} — Gazeta Quântica`}>
+  <div class="page">
+    <Masthead compact current={secao} />
+    <main>
+      <h1>{label}</h1>
+      {articles.length > 0 ? (
+        <div class="list">
+          {articles.map((a) => <ArticleCard article={a} size="medium" showSection={false} />)}
+        </div>
+      ) : (
+        <p class="empty">Ainda não há textos nesta seção. Volte em breve.</p>
+      )}
+    </main>
+    <Footer />
+  </div>
+</Base>
+
+<style>
+  .page { max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem; }
+  main { max-width: 48rem; margin: 2.5rem auto 0; }
+  h1 {
+    font-family: var(--serif); font-weight: 900; font-size: 2.5rem;
+    margin: 0 0 2rem; padding-bottom: 0.5rem; border-bottom: 3px double var(--navy);
+  }
+  .list { display: flex; flex-direction: column; gap: 1.75rem; }
+  .list > :global(* + *) { padding-top: 1.75rem; border-top: 1px solid rgb(11 42 91 / 0.25); }
+  .empty { font-family: var(--serif); font-style: italic; color: var(--muted); }
+</style>

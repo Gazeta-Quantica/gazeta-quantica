@@ -1,0 +1,49 @@
+---
+import { SECTIONS } from '../lib/sections';
+import { formatDate, type Article } from '../lib/articles';
+
+interface Props {
+  article: Article;
+  size?: 'lead' | 'medium' | 'small';
+  showSection?: boolean;
+}
+const { article, size = 'medium', showSection = true } = Astro.props;
+const { title, dek, section, author, date } = article.data;
+const Heading = size === 'lead' ? 'h2' : 'h3';
+---
+<article class:list={['card', size]}>
+  {showSection && <a class="kicker" href={`/secao/${section}/`}>{SECTIONS[section]}</a>}
+  <Heading class="headline"><a href={`/artigos/${article.id}/`}>{title}</a></Heading>
+  {size !== 'small' && <p class="dek">{dek}</p>}
+  <p class="byline">
+    {author} · <time datetime={date.toISOString()}>{formatDate(date)}</time>
+  </p>
+</article>
+
+<style>
+  .card { display: flex; flex-direction: column; gap: 0.4rem; }
+  .kicker {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    text-decoration: none;
+  }
+  .headline { margin: 0; font-family: var(--serif); font-weight: 700; line-height: 1.15; }
+  .headline a { text-decoration: none; }
+  .headline a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  .lead .headline { font-size: clamp(1.9rem, 4.5vw, 2.9rem); font-weight: 900; }
+  .medium .headline { font-size: 1.4rem; }
+  .small .headline { font-size: 1.05rem; }
+  .dek { margin: 0; font-family: var(--serif); color: var(--muted); }
+  .lead .dek { font-size: 1.2rem; }
+  .byline {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>

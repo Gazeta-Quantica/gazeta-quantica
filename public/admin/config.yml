@@ -1,0 +1,84 @@
+# Sveltia CMS — editor de artigos em /admin
+# Documentação: https://github.com/sveltia/sveltia-cms
+
+backend:
+  name: github
+  repo: Gazeta-Quantica/gazeta-quantica
+  branch: development  # switch to main when launching
+  commit_messages:
+    create: 'Novo artigo: {{slug}}'
+    update: 'Atualiza artigo: {{slug}}'
+    delete: 'Remove artigo: {{slug}}'
+    uploadMedia: 'Envia imagem: {{path}}'
+    deleteMedia: 'Remove imagem: {{path}}'
+
+site_url: https://gazetaquantica.com.br
+display_url: https://gazetaquantica.com.br
+
+media_folder: public/images/artigos
+public_folder: /images/artigos
+
+# Keep Astro's schema happy: don't write empty optional fields.
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: artigos
+    label: Artigos
+    label_singular: Artigo
+    folder: src/content/artigos
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    summary: '{{title}} — {{date}}'
+    sortable_fields: [date, title, section]
+    view_filters:
+      - { label: Rascunhos, field: draft, pattern: true }
+      - { label: Manchete, field: featured, pattern: true }
+    preview_path: /artigos/{{slug}}/
+    fields:
+      - name: title
+        label: Título
+        widget: string
+      - name: dek
+        label: Linha fina
+        hint: Uma frase que resume o texto; aparece abaixo do título.
+        widget: text
+      - name: section
+        label: Seção
+        widget: select
+        default: noticias
+        options:
+          - { label: Notícias, value: noticias }
+          - { label: Pesquisa, value: pesquisa }
+          - { label: Indústria, value: industria }
+          - { label: Explicadores, value: explicadores }
+          - { label: Opinião, value: opiniao }
+      - name: author
+        label: Autor
+        widget: string
+        default: Redação
+      - name: date
+        label: Data
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        default: '{{now}}'
+      - name: featured
+        label: Manchete da capa
+        hint: Marque para destacar este texto no topo da página inicial.
+        widget: boolean
+        default: false
+        required: false
+      - name: draft
+        label: Rascunho (não publicar)
+        hint: Enquanto marcado, o texto fica salvo mas não aparece no site.
+        widget: boolean
+        default: false
+        required: false
+      - name: body
+        label: Texto
+        widget: markdown

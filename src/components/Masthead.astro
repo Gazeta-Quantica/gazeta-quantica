@@ -1,0 +1,137 @@
+---
+import BlochLogo from './BlochLogo.astro';
+import { SECTIONS } from '../lib/sections';
+
+interface Props {
+  /** Smaller, single-line masthead for inner pages. */
+  compact?: boolean;
+  /** Highlights the current section in the nav. */
+  current?: string;
+}
+const { compact = false, current } = Astro.props;
+const Title = compact ? 'p' : 'h1';
+---
+<header class:list={['masthead', { compact }]}>
+  <a class="brand" href="/" aria-label="Gazeta Quântica — capa">
+    <span class="logo"><BlochLogo size={compact ? 56 : 80} labels={!compact} /></span>
+    <div class="wordmark">
+      <span class="rule"></span>
+      <Title class="title">
+        <span class="gazeta">Gazeta</span>
+        <span class="quantica">Quântica</span>
+      </Title>
+      <span class="rule"></span>
+      {!compact && <p class="tagline">Notícias quânticas do Brasil</p>}
+    </div>
+  </a>
+</header>
+
+<nav class="sections" aria-label="Seções">
+  <p class="dateline" data-dateline>&nbsp;</p>
+  <ul>
+    {Object.entries(SECTIONS).map(([slug, label]) => (
+      <li>
+        <a href={`/secao/${slug}/`} aria-current={current === slug ? 'page' : undefined}>{label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const today = new Date().toLocaleDateString('pt-BR', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+  });
+  document.querySelectorAll('[data-dateline]').forEach((el) => { el.textContent = today; });
+</script>
+
+<style>
+  .masthead { display: flex; justify-content: center; }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    text-decoration: none;
+  }
+  /* Front page: logo + title together, smaller, aligned left. */
+  .masthead:not(.compact) { justify-content: flex-start; }
+  .masthead:not(.compact) .brand { gap: 1.25rem; }
+  .logo { display: flex; }
+  .logo :global(svg) { display: block; }
+  .wordmark { display: flex; flex-direction: column; align-items: stretch; }
+  .rule {
+    display: block;
+    border-top: 3px solid var(--navy);
+    border-bottom: 1px solid var(--navy);
+    height: 5px;
+  }
+  .title {
+    margin: 0.4rem 0 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+  }
+  .gazeta {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(2.2rem, 7vw, 3.4rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .quantica {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(0.8rem, 2.2vw, 1.2rem);
+    letter-spacing: 0.62em;
+    margin-right: -0.62em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-top: 0.35rem;
+  }
+  .tagline {
+    margin: 0.6rem 0 0;
+    text-align: center;
+    font-size: clamp(0.55rem, 1.2vw, 0.68rem);
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .compact .title { flex-direction: row; align-items: baseline; gap: 0.6em; margin: 0.25rem 0; }
+  .compact .gazeta { font-size: 1.9rem; }
+  .compact .quantica { font-size: 0.85rem; margin: 0; letter-spacing: 0.4em; margin-right: -0.4em; }
+  .compact .rule { border-top-width: 2px; height: 4px; }
+
+  .sections {
+    margin-top: 2rem;
+    border-top: 1px solid var(--navy);
+    border-bottom: 3px double var(--navy);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding: 0.45rem 0;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .compact + .sections { margin-top: 1rem; }
+  .dateline { margin: 0; color: var(--muted); font-weight: 500; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  ul a { text-decoration: none; }
+  ul a:hover, ul a[aria-current='page'] { color: var(--green); }
+
+  /* Half-screen and mobile: centre the front-page masthead. */
+  @media (max-width: 800px) {
+    .masthead:not(.compact) { justify-content: center; }
+    .sections { justify-content: center; text-align: center; }
+    ul { justify-content: center; }
+  }
+  @media (max-width: 560px) {
+    .masthead:not(.compact) .brand { gap: 0.75rem; }
+    .masthead:not(.compact) .logo :global(svg) { width: 56px; height: auto; }
+  }
+</style>
