@@ -21,14 +21,9 @@ import BlochLogo from '../components/BlochLogo.astro';
 
     <section class="soon">
       <p>Em breve.</p>
-      <div class="countdown" id="countdown" aria-live="polite">
-        <p class="cd-label">Faltam para 1º de janeiro</p>
-        <div class="cd-grid">
-          <div><span data-unit="d">--</span><small>dias</small></div>
-          <div><span data-unit="h">--</span><small>horas</small></div>
-          <div><span data-unit="m">--</span><small>minutos</small></div>
-          <div><span data-unit="s">--</span><small>segundos</small></div>
-        </div>
+      <div class="countdown" id="countdown">
+        <p class="cd-label">Faltam para o lançamento</p>
+        <p class="cd-days"><span id="cd-n">--</span> <small id="cd-word">dias</small></p>
       </div>
     </section>
 
@@ -44,29 +39,19 @@ import BlochLogo from '../components/BlochLogo.astro';
     });
   }
 
-  // Countdown to 1 January, Brasília time (UTC−3).
+  // Days left until launch: 1 January, Brasília time (UTC−3).
   const target = new Date('2027-01-01T00:00:00-03:00').getTime();
-  const box = document.getElementById('countdown');
-  const units = {
-    d: box?.querySelector('[data-unit="d"]'),
-    h: box?.querySelector('[data-unit="h"]'),
-    m: box?.querySelector('[data-unit="m"]'),
-    s: box?.querySelector('[data-unit="s"]'),
-  };
-  const pad = (n: number) => String(n).padStart(2, '0');
   function tick() {
+    const box = document.getElementById('countdown');
     if (!box) return;
-    const left = target - Date.now();
-    if (left <= 0) {
-      box.innerHTML = '<p class="cd-done">Feliz Ano Novo!</p>';
+    const days = Math.ceil((target - Date.now()) / 86400000);
+    if (days <= 0) {
+      box.innerHTML = '<p class="cd-done">Lançamento hoje!</p>';
       return;
     }
-    const sec = Math.floor(left / 1000);
-    units.d!.textContent = String(Math.floor(sec / 86400));
-    units.h!.textContent = pad(Math.floor((sec % 86400) / 3600));
-    units.m!.textContent = pad(Math.floor((sec % 3600) / 60));
-    units.s!.textContent = pad(sec % 60);
-    setTimeout(tick, 1000 - (Date.now() % 1000));
+    document.getElementById('cd-n')!.textContent = String(days);
+    document.getElementById('cd-word')!.textContent = days === 1 ? 'dia' : 'dias';
+    setTimeout(tick, 60000);
   }
   tick();
 </script>
@@ -163,24 +148,16 @@ import BlochLogo from '../components/BlochLogo.astro';
     color: var(--muted);
     margin-bottom: 0.9rem !important;
   }
-  .cd-grid {
-    display: flex;
-    justify-content: center;
-    gap: clamp(0.75rem, 4vw, 2.5rem);
-  }
-  .cd-grid div { display: flex; flex-direction: column; align-items: center; min-width: 3.5rem; }
-  .cd-grid span {
+  .cd-days {
     font-family: var(--serif);
     font-weight: 900;
-    font-size: clamp(2.2rem, 7vw, 3.75rem);
+    font-size: clamp(2.6rem, 8vw, 4.25rem);
     line-height: 1;
     color: var(--navy);
-    font-variant-numeric: tabular-nums;
   }
-  .cd-grid small {
-    margin-top: 0.4rem;
+  .cd-days small {
     font-family: var(--sans);
-    font-size: 0.68rem;
+    font-size: 0.4em;
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
