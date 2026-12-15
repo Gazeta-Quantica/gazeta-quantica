@@ -21,6 +21,15 @@ import BlochLogo from '../components/BlochLogo.astro';
 
     <section class="soon">
       <p>Em breve.</p>
+      <div class="countdown" id="countdown" aria-live="polite">
+        <p class="cd-label">Faltam para 1º de janeiro</p>
+        <div class="cd-grid">
+          <div><span data-unit="d">--</span><small>dias</small></div>
+          <div><span data-unit="h">--</span><small>horas</small></div>
+          <div><span data-unit="m">--</span><small>minutos</small></div>
+          <div><span data-unit="s">--</span><small>segundos</small></div>
+        </div>
+      </div>
     </section>
 
     <footer>gazetaquantica.com.br</footer>
@@ -34,6 +43,32 @@ import BlochLogo from '../components/BlochLogo.astro';
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
     });
   }
+
+  // Countdown to 1 January, Brasília time (UTC−3).
+  const target = new Date('2027-01-01T00:00:00-03:00').getTime();
+  const box = document.getElementById('countdown');
+  const units = {
+    d: box?.querySelector('[data-unit="d"]'),
+    h: box?.querySelector('[data-unit="h"]'),
+    m: box?.querySelector('[data-unit="m"]'),
+    s: box?.querySelector('[data-unit="s"]'),
+  };
+  const pad = (n: number) => String(n).padStart(2, '0');
+  function tick() {
+    if (!box) return;
+    const left = target - Date.now();
+    if (left <= 0) {
+      box.innerHTML = '<p class="cd-done">Feliz Ano Novo!</p>';
+      return;
+    }
+    const sec = Math.floor(left / 1000);
+    units.d!.textContent = String(Math.floor(sec / 86400));
+    units.h!.textContent = pad(Math.floor((sec % 86400) / 3600));
+    units.m!.textContent = pad(Math.floor((sec % 3600) / 60));
+    units.s!.textContent = pad(sec % 60);
+    setTimeout(tick, 1000 - (Date.now() % 1000));
+  }
+  tick();
 </script>
 
 <style>
@@ -116,6 +151,42 @@ import BlochLogo from '../components/BlochLogo.astro';
     font-size: 1.5rem;
     color: var(--muted);
   }
+  .soon { align-content: center; gap: 1.5rem; }
+  .soon p { margin: 0; }
+  .countdown { font-style: normal; text-align: center; }
+  .cd-label {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.9rem !important;
+  }
+  .cd-grid {
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.75rem, 4vw, 2.5rem);
+  }
+  .cd-grid div { display: flex; flex-direction: column; align-items: center; min-width: 3.5rem; }
+  .cd-grid span {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(2.2rem, 7vw, 3.75rem);
+    line-height: 1;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .cd-grid small {
+    margin-top: 0.4rem;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .cd-done { font-size: 2rem; color: var(--green); }
   footer {
     text-align: center;
     font-size: 0.8rem;
